@@ -1,0 +1,10 @@
+MaquiSur Arriendos - Evaluacion Final Transversal (DSY1102)
+Estructura basada en los proyectos de ejemplo PataVerde_EP2_Base y Viviendas_EP3_Base.
+
+Pasos para abrir y ejecutar en IntelliJ IDEA:
+1. Descomprime este archivo ZIP.
+2. En IntelliJ IDEA: File -> Open -> selecciona la carpeta MaquiSur_JavaFX_v2.
+3. Espera a que Maven descargue JavaFX y mysql-connector-j.
+4. Ejecuta el script scripts/maquisur_mysql.sql en tu servidor MySQL local.
+5. Si tu MySQL tiene contrasena, editala en src/main/java/cl/duoc/maquisur/conexion/ConexionBD.java.
+6. Haz clic derecho en src/main/java/cl/duoc/maquisur/app/Launcher.java -> Run 'Launcher.main()'.

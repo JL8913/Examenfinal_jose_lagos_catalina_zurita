@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.maquisur.controller.ClienteController" styleClass="form-pane">
+    <padding><Insets top="18" right="20" bottom="18" left="20"/></padding>
+    <Label text="Gestión de Clientes" styleClass="section-title"/>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+        <Label text="RUT:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRut" promptText="Ej: 76.123.456-7" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Razón Social:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Ej: Constructora Sur SpA" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Teléfono (9 dígitos):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefono" promptText="Ej: 912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label fx:id="lblError" wrapText="true" styleClass="error-label"/>
+    <HBox spacing="8">
+        <Button text="Agregar" onAction="#onAgregar" styleClass="btn-primary"/>
+        <Button text="Actualizar" onAction="#onActualizar" styleClass="btn-secondary"/>
+        <Button text="Eliminar" onAction="#onEliminar" styleClass="btn-danger"/>
+        <Button text="Limpiar" onAction="#limpiar" styleClass="btn-secondary"/>
+    </HBox>
+    <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colRut" text="RUT" prefWidth="140"/>
+            <TableColumn fx:id="colNombre" text="Nombre o Razón Social" prefWidth="320"/>
+            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>

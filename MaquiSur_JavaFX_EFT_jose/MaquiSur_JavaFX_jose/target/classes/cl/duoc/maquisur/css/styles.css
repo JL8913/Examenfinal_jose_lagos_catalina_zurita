@@ -1,0 +1,20 @@
+.root-pane, .form-pane {
+    -fx-background-color: #f4f6f9;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+}
+.header-box { -fx-background-color: #1e293b; }
+.app-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white; }
+.app-subtitle { -fx-font-size: 12px; -fx-text-fill: #cbd5e1; }
+.section-title { -fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #0f172a; }
+.sub-title { -fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #334155; }
+.search-field { -fx-background-radius: 6; -fx-padding: 7 12; }
+.stat-chip { -fx-background-color: #334155; -fx-text-fill: #f8fafc; -fx-padding: 6 12; -fx-background-radius: 14; -fx-font-size: 12px; }
+.btn-primary { -fx-background-color: #0284c7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 16; -fx-cursor: hand; }
+.btn-primary:hover { -fx-background-color: #0369a1; }
+.btn-secondary { -fx-background-color: #e2e8f0; -fx-text-fill: #0f172a; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand; }
+.btn-secondary:hover { -fx-background-color: #cbd5e1; }
+.btn-danger { -fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-padding: 8 14; -fx-cursor: hand; }
+.btn-danger:hover { -fx-background-color: #b91c1c; }
+.error-label { -fx-text-fill: #b91c1c; -fx-font-weight: bold; -fx-font-size: 12px; }
+.table-view { -fx-background-radius: 6; -fx-border-color: #cbd5e1; -fx-border-radius: 6; }

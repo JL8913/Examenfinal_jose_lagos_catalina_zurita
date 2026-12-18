@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.maquisur.controller.MainController" styleClass="root-pane">
+    <top>
+        <VBox spacing="12" styleClass="header-box">
+            <padding><Insets top="18" right="22" bottom="14" left="22"/></padding>
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="MaquiSur Arriendos" styleClass="app-title"/>
+                    <Label text="Gestión de flota pesada, clientes, certificaciones y arriendo por hora" styleClass="app-subtitle"/>
+                </VBox>
+                <Button text="Gestionar Clientes" onAction="#onGestionarClientes" styleClass="btn-secondary"/>
+                <Button text="+ Nueva Maquinaria" onAction="#onNuevaMaquinaria" styleClass="btn-primary"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, modelo, tipo, estado o cliente..." HBox.hgrow="ALWAYS" styleClass="search-field"/>
+                <Label fx:id="lblResumenTotal" text="Total Flota: 0" styleClass="stat-chip"/>
+                <Label fx:id="lblResumenExcavadoras" text="Excavadoras: 0/4" styleClass="stat-chip"/>
+                <Label fx:id="lblResumenCargadores" text="Cargadores: 0/4" styleClass="stat-chip"/>
+                <Label fx:id="lblResumenCamiones" text="Camiones: 0/5" styleClass="stat-chip"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="12" right="22" bottom="10" left="22"/></padding>
+            <TableView fx:id="tblMaquinarias" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="125"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="135"/>
+                    <TableColumn fx:id="colHoras" text="Horas Uso" prefWidth="90"/>
+                    <TableColumn fx:id="colPotencia" text="Potencia" prefWidth="80"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Técnico" prefWidth="195"/>
+                    <TableColumn fx:id="colCosto" text="Costo / Hora" prefWidth="105"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="105"/>
+                    <TableColumn fx:id="colCertificacion" text="Certificación" prefWidth="95"/>
+                    <TableColumn fx:id="colCliente" text="Cliente Asignado" prefWidth="150"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding><Insets top="10" right="22" bottom="16" left="22"/></padding>
+            <Button text="Aprobar Certificación" onAction="#onAprobarCertificacion" styleClass="btn-secondary"/>
+            <Button text="Editar Seleccionada" onAction="#onEditarMaquinaria" styleClass="btn-secondary"/>
+            <Button text="Eliminar" onAction="#onEliminarMaquinaria" styleClass="btn-danger"/>
+        </HBox>
+    </bottom>
+</BorderPane>

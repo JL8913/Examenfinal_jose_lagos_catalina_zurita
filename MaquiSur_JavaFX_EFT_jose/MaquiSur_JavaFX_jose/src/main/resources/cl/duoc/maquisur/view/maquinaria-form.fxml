@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.maquisur.controller.MaquinariaFormController" styleClass="form-pane">
+    <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+    <Label text="Datos de la Maquinaria" styleClass="section-title"/>
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints minWidth="145"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Tipo de Maquinaria:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Código (MAQ-0000):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: MAQ-1024" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Modelo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtModelo" promptText="Ej: CAT 320D" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Horas de uso (0-20000):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtHorasUso" promptText="Ej: 1500" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Potencia (HP > 0):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPotenciaHp" promptText="Ej: 220" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Cliente (opcional):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCliente" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Separator/>
+    <VBox fx:id="boxCargador" spacing="8">
+        <Label text="Cargador Frontal" styleClass="sub-title"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints><ColumnConstraints minWidth="145"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+            <Label text="Capacidad balde (1-8 m³):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCapacidadBalde" promptText="Ej: 3.5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Tipo de neumático:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTipoNeumatico" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+    <VBox fx:id="boxExcavadora" spacing="8">
+        <Label text="Excavadora" styleClass="sub-title"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints><ColumnConstraints minWidth="145"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+            <Label text="Peso operativo (5-50 t):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPesoOperativo" promptText="Ej: 22.5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Tren de rodaje:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTipoTrenRodaje" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <CheckBox fx:id="chkCertExcavadora" text="Certificación técnica vigente" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+    <VBox fx:id="boxCamion" spacing="8">
+        <Label text="Camión Tolva" styleClass="sub-title"/>
+        <GridPane hgap="12" vgap="8">
+            <columnConstraints><ColumnConstraints minWidth="145"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+            <Label text="Capacidad carga (10-40 t):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCapacidadCarga" promptText="Ej: 25.0" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Cantidad de ejes (2-4):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCantidadEjes" promptText="Ej: 3" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <CheckBox fx:id="chkCertCamion" text="Certificación técnica vigente" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+    <Label fx:id="lblError" wrapText="true" styleClass="error-label"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar" onAction="#onGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
